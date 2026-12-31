@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis ST-30: Gaya Public Speaking & Belajar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Print styles */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            .print-shadow-none { box-shadow: none !important; border: 1px solid #e2e8f0; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-white to-sky-50 min-h-screen text-slate-800 antialiased selection:bg-indigo-200">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200/60 no-print">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-sky-500 flex items-center justify-center text-white font-bold shadow-md shadow-indigo-200">
+                    ST
+                </div>
+                <div>
+                    <span class="font-heading font-bold text-slate-900 text-sm sm:text-base block leading-tight">ST-30 Public Speaking</span>
+                    <span class="text-[11px] text-slate-500 font-medium block">Khusus Remaja 12–17 Tahun</span>
+                </div>
+            </div>
+            <div id="header-progress-badge" class="hidden text-xs font-semibold px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+                0 / 30
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 py-6 sm:py-10">
+
+        <!-- VIEW 1: WELCOME / INTRO -->
+        <section id="view-welcome" class="fade-in">
+            <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 px-6 py-10 sm:px-10 sm:py-12 text-white relative overflow-hidden">
+                    <!-- Decorative circles -->
+                    <div class="absolute -top-12 -right-12 w-48 h-48 bg-white/10 rounded-full blur-2xl"></div>
+                    <div class="absolute -bottom-10 -left-10 w-36 h-36 bg-sky-300/20 rounded-full blur-xl"></div>
+                    
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold tracking-wide mb-4">
+                        ✨ Temukan Gaya Terbaikmu
+                    </span>
+                    <h1 class="font-heading text-2xl sm:text-4xl font-extrabold leading-tight mb-3">
+                        Kenali Gaya Public Speaking &amp; Gaya Belajarmu!
+                    </h1>
+                    <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        Kuis interaktif ini terinspirasi dari <strong>30 Strength Typology (ST-30)</strong> untuk membantumu mengenali peran yang paling bikin kamu bersemangat saat belajar maupun tampil di depan orang lain.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-10 space-y-6">
+                    <!-- Form Identitas Singkat -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/70">
+                        <div>
+                            <label for="user-name" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Nama Panggilanmu</label>
+                            <input type="text" id="user-name" placeholder="Contoh: Raka" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white text-sm transition">
+                        </div>
+                        <div>
+                            <label for="user-age" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Usiamu (12–17 Tahun)</label>
+                            <select id="user-age" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white text-sm transition">
+                                <option value="12">12 tahun</option>
+                                <option value="13">13 tahun</option>
+                                <option value="14" selected>14 tahun</option>
+                                <option value="15">15 tahun</option>
+                                <option value="16">16 tahun</option>
+                                <option value="17">17 tahun</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Panduan Singkat -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                            <div class="text-xl mb-1.5">🎯</div>
+                            <h3 class="font-semibold text-slate-900 text-sm mb-1">Jawab Jujur</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Tidak ada jawaban benar atau salah. Pilih yang paling terasa <strong>"Aku banget!"</strong></p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100">
+                            <div class="text-xl mb-1.5">⏱️</div>
+                            <h3 class="font-semibold text-slate-900 text-sm mb-1">Cepat &amp; Seru</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Ada 30 pernyataan singkat (sekitar 5–7 menit). Gunakan skala 1 sampai 5.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                            <div class="text-xl mb-1.5">💡</div>
+                            <h3 class="font-semibold text-slate-900 text-sm mb-1">Hasil Lengkap</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Ketahui apa yang harus <strong>dipertahankan, ditingkatkan, dan disiasati</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Disclaimer Refleksi -->
+                    <p class="text-xs text-slate-500 text-center bg-slate-50 py-2.5 px-4 rounded-xl border border-slate-100">
+                        Catatan: Kuis ini adalah alat refleksi diri untuk mengenali minat &amp; kecenderungan peran, bukan tes diagnosis atau asesmen klinis.
+                    </p>
+
+                    <div class="flex justify-center pt-2">
+                        <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-700 hover:to-sky-600 text-white font-bold text-base shadow-lg shadow-indigo-200 transition transform active:scale-95 flex items-center justify-center gap-2">
+                            Mulai Kuis Sekarang
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: QUIZ INTERFACE -->
+        <section id="view-quiz" class="hidden fade-in">
+            <!-- Progress Bar -->
+            <div class="mb-6">
+                <div class="flex justify-between items-end mb-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600" id="cluster-badge">Klaster Networking</span>
+                        <h2 class="text-sm font-medium text-slate-500" id="question-counter">Pertanyaan 1 dari 30</h2>
+                    </div>
+                    <span class="text-sm font-bold text-indigo-700" id="progress-percent">3%</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-indigo-600 to-sky-500 h-2.5 rounded-full transition-all duration-300" style="width: 3.33%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 p-6 sm:p-10 min-h-[340px] flex flex-col justify-between">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold mb-5">
+                        <span id="role-code">COM</span> • <span id="role-name-hint">Tipe Peran</span>
+                    </div>
+                    <p id="question-text" class="font-heading text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-2">
+                        "..."
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-8">Seberapa cocok pernyataan ini dengan dirimu?</p>
+
+                    <!-- Scale Buttons (1 - 5) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 sm:gap-3" id="options-container">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex items-center justify-between pt-8 mt-6 border-t border-slate-100">
+                    <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                        </svg>
+                        Sebelumnya
+                    </button>
+                    <button id="btn-next" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-200 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+                        Selanjutnya
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: RESULTS & ANALYSIS -->
+        <section id="view-result" class="hidden fade-in space-y-6">
+            <!-- Hero Result Banner -->
+            <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden print-shadow-none">
+                <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 px-6 py-8 sm:px-10 sm:py-10 text-white">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-3">
+                                Hasil Analisis ST-30 Kamu
+                            </span>
+                            <h1 class="font-heading text-2xl sm:text-3xl font-extrabold mb-1" id="result-greeting">
+                                Halo! Ini Gaya Terbaikmu
+                            </h1>
+                            <p class="text-indigo-100 text-sm">
+                                Berdasarkan jawabanmu, berikut adalah peta kekuatan, gaya public speaking, dan gaya belajarmu.
+                            </p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 text-center sm:min-w-[170px] border border-white/20">
+                            <span class="text-[11px] uppercase tracking-wider text-indigo-100 font-semibold block">Klaster Terkuat</span>
+                            <span class="font-heading text-lg font-extrabold block mt-0.5" id="top-cluster-name">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gaya Public Speaking & Gaya Belajar Highlight -->
+                <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="p-5 rounded-2xl bg-indigo-50/80 border border-indigo-100">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-lg shadow-sm">🎤</span>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 block">Gaya Public Speaking</span>
+                                <h3 class="font-heading font-bold text-slate-900 text-base" id="speaking-style-title">-</h3>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed" id="speaking-style-desc">-</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-sky-50/80 border border-sky-100">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-9 h-9 rounded-xl bg-sky-500 text-white flex items-center justify-center text-lg shadow-sm">📚</span>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600 block">Gaya Belajar Optimal</span>
+                                <h3 class="font-heading font-bold text-slate-900 text-base" id="learning-style-title">-</h3>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed" id="learning-style-desc">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top 5 Roles (Personal Branding) -->
+            <div class="bg-white rounded-3xl shadow-lg shadow-slate-200/50 border border-slate-100 p-6 sm:p-8 print-shadow-none">
+                <h2 class="font-heading text-lg sm:text-xl font-bold text-slate-900 mb-1">🏆 5 Peran Terkuatmu (Personal Branding)</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mb-5">Ini adalah peran-peran yang paling bikin kamu berenergi dan percaya diri saat melakukannya.</p>
+                <div id="top-5-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Actionable Feedback: Pertahankan, Tingkatkan, Siasati -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Dipertahankan -->
+                <div class="bg-white rounded-3xl shadow-lg shadow-slate-200/50 border-t-4 border-emerald-500 p-6 print-shadow-none">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-xl">🌟</span>
+                        <h3 class="font-heading font-bold text-slate-900 text-base">Yang Harus Dipertahankan</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3">Kekuatan alami yang sudah menjadi ciri khasmu.</p>
+                    <ul id="list-keep" class="space-y-2.5 text-sm text-slate-700">
+                        <!-- Generated by JS -->
+                    </ul>
+                </div>
+
+                <!-- Ditingkatkan -->
+                <div class="bg-white rounded-3xl shadow-lg shadow-slate-200/50 border-t-4 border-amber-500 p-6 print-shadow-none">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-xl">🚀</span>
+                        <h3 class="font-heading font-bold text-slate-900 text-base">Yang Harus Ditingkatkan</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3">Skill pendukung supaya kamu makin keren saat tampil.</p>
+                    <ul id="list-improve" class="space-y-2.5 text-sm text-slate-700">
+                        <!-- Generated by JS -->
+                    </ul>
+                </div>
+
+                <!-- Disiasati -->
+                <div class="bg-white rounded-3xl shadow-lg shadow-slate-200/50 border-t-4 border-rose-500 p-6 print-shadow-none">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-xl">🧩</span>
+                        <h3 class="font-heading font-bold text-slate-900 text-base">Yang Harus Disiasati</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-3">Area yang terasa menguras energi—tenang, ada triknya!</p>
+                    <ul id="list-manage" class="space-y-2.5 text-sm text-slate-700">
+                        <!-- Generated by JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Cluster Chart Breakdown -->
+            <div class="bg-white rounded-3xl shadow-lg shadow-slate-200/50 border border-slate-100 p-6 sm:p-8 print-shadow-none">
+                <h2 class="font-heading text-lg font-bold text-slate-900 mb-1">📊 Peta 8 Klaster ST-30 Kamu</h2>
+                <p class="text-xs text-slate-500 mb-5">Semakin penuh bar-nya, semakin kamu menikmati aktivitas di klaster tersebut.</p>
+                <div id="cluster-chart-container" class="space-y-3.5">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 no-print">
+                <button onclick="window.print()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2">
+                    🖨️ Cetak / Simpan PDF
+                </button>
+                <button onclick="restartQuiz()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-white hover:bg-slate-50 text-indigo-600 border border-indigo-200 font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                    🔄 Ulangi Kuis
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-4xl mx-auto px-4 py-8 text-center text-xs text-slate-400 no-print">
+        Konsep 30 Strength Typology (ST-30) oleh Abah Rama Royani (Talents Mapping). Diadaptasi menjadi kuis refleksi remaja untuk Public Speaking &amp; Gaya Belajar.
+    </footer>
+
+    <!-- Application Script -->
+    <script>
+        // Data 30 Tipe Kekuatan ST-30 yang dikaitkan dengan Public Speaking & Gaya Belajar (Bahasa "Aku")
+        const st30Items = [
+            // Klaster N: Networking (Rangkul / Relasi & Komunikasi)
+            { code: "COM", name: "Communicator", cluster: "N", text: "Aku senang banget bercerita atau menjelaskan sesuatu supaya orang lain gampang paham dan nggak bosan." },
+            { code: "AMB", name: "Ambassador", cluster: "N", text: "Aku nyaman kenalan dengan orang baru dan senang mewakili kelompokku untuk bicara dengan orang lain." },
+            { code: "MOT", name: "Motivator", cluster: "N", text: "Aku suka menyemangati teman yang lagi ragu atau kurang percaya diri supaya mereka berani maju." },
+            { code: "EDU", name: "Educator", cluster: "N", text: "Aku sabar mengajari atau membimbing temanku sampai dia benar-benar mengerti sebuah materi." },
+
+            // Klaster H: Headman (Pimpin / Pengarah)
+            { code: "CMD", name: "Commander", cluster: "H", text: "Aku berani bicara tegas dan mengambil alih suasana kalau diskusi kelompok mulai ribut atau nggak jelas." },
+            { code: "ARR", name: "Arranger", cluster: "H", text: "Aku senang mengatur siapa bicara apa dan bagaimana jalannya presentasi kelompok supaya semuanya kompak." },
+            { code: "MED", name: "Mediator", cluster: "H", text: "Aku suka jadi penengah dan membantu mencari jalan tengah kalau ada dua teman yang beda pendapat." },
+            { code: "SEL", name: "Seller", cluster: "H", text: "Aku jago meyakinkan orang lain supaya mau setuju atau tertarik dengan ide dan pendapatku." },
+            { code: "SLC", name: "Selector", cluster: "H", text: "Aku cepat tahu kelebihan teman-temanku, sehingga pas memilih siapa yang cocok jadi pembicara atau pembuat slide." },
+
+            // Klaster S: Servicing (Layani)
+            { code: "CAR", name: "Caretaker", cluster: "S", text: "Aku peka kalau ada teman yang gugup saat mau tampil, dan aku senang menemani serta menenangkannya." },
+            { code: "SER", name: "Server", cluster: "S", text: "Aku senang membantu di balik layar (seperti menyiapkan alat atau mic) supaya acara berjalan lancar." },
+
+            // Klaster Gi: Generating Idea (Cipta / Ide & Kreativitas)
+            { code: "CRE", name: "Creator", cluster: "Gi", text: "Aku punya banyak ide unik dan cara baru supaya presentasiku beda dari yang lain dan seru ditonton." },
+            { code: "DES", name: "Designer", cluster: "Gi", text: "Aku suka mendesain slide, poster, atau tampilan visual yang keren supaya penjelasanku makin menarik." },
+            { code: "SYN", name: "Synthesizer", cluster: "Gi", text: "Aku gampang merangkum bacaan atau diskusi yang panjang menjadi beberapa poin inti yang simpel." },
+            { code: "MAR", name: "Marketer", cluster: "Gi", text: "Aku tahu cara mengemas judul atau kalimat pembuka yang bikin penonton langsung penasaran mendengarkanku." },
+            { code: "STR", name: "Strategist", cluster: "Gi", text: "Aku selalu merencanakan alur bicara dari pembuka sampai penutup supaya pesan utamaku pasti tersampaikan." },
+            { code: "VIS", name: "Visionary", cluster: "Gi", text: "Aku senang mengajak orang lain membayangkan masa depan yang keren lewat cerita dan pidatoku." },
+
+            // Klaster T: Thinking (Hitung / Logika)
+            { code: "ANA", name: "Analyst", cluster: "T", text: "Aku suka belajar dan menjelaskan materi dengan data, fakta, dan alasan yang masuk akal." },
+            { code: "TRE", name: "Treasurer", cluster: "T", text: "Aku lebih suka topik atau tugas presentasi yang rapi dengan hitungan, angka, atau catatan yang terukur." },
+
+            // Klaster R: Reasoning (Selidiki)
+            { code: "RES", name: "Researcher", cluster: "R", text: "Sebelum tampil, aku senang mencari banyak info dari buku atau internet supaya jawabanku selalu lengkap." },
+            { code: "EVA", name: "Evaluator", cluster: "R", text: "Aku cepat menemukan bagian mana yang masih kurang pas dari teks pidato atau cara bicara teman." },
+            { code: "EXP", name: "Explorer", cluster: "R", text: "Aku suka banget mencari tahu hal-hal baru yang belum pernah kupelajari untuk dijadikan bahan obrolan." },
+
+            // Klaster E: Elementary (Tata / Terstruktur)
+            { code: "ADM", name: "Administrator", cluster: "E", text: "Aku nyaman tampil kalau semua catatanku, jadwal latihan, dan urutan slide sudah tertata rapi." },
+            { code: "JOU", name: "Journalist", cluster: "E", text: "Aku lebih gampang menuangkan ide lewat tulisan rapi atau catatan sebelum berani menceritakannya." },
+            { code: "INT", name: "Interpreter", cluster: "E", text: "Aku pintar mengubah istilah yang rumit atau bahasa asing jadi kalimat sehari-hari yang gampang dipahami." },
+
+            // Klaster Te: Technical (Wujudkan / Praktis & Kualitas)
+            { code: "OPE", name: "Operator", cluster: "Te", text: "Aku senang belajar dengan cara langsung praktik menggunakan alat, kamera, mic, atau proyektor." },
+            { code: "DIS", name: "Distributor", cluster: "Te", text: "Aku senang memastikan semua teman sudah menerima ringkasan materi atau informasi yang tepat waktu." },
+            { code: "SAF", name: "Safekeeper", cluster: "Te", text: "Aku selalu mengecek ulang suara, waktu, dan alat sebelum tampil supaya nggak terjadi kesalahan." },
+            { code: "QCA", name: "Quality Controller", cluster: "Te", text: "Aku nggak puas kalau presentasiku masih biasa saja; aku ingin latihan sampai hasilnya benar-benar bagus." },
+            { code: "PRO", name: "Producer", cluster: "Te", text: "Aku paling puas kalau persiapan belajarku langsung menghasilkan karya nyata, seperti video atau pertunjukan." }
+        ];
+
+        // Informasi 8 Klaster
+        const clusters = {
+            "N": {
+                name: "Networking (Rangkul)",
+                color: "bg-teal-500",
+                textColor: "text-teal-700",
+                bgLight: "bg-teal-50",
+                speakingTitle: "The Engaging Storyteller (Pembicara Akrab)",
+                speakingDesc: "Kamu bersinar saat berinteraksi langsung dengan audiens! Gaya bicaramu hangat, ramah, ekspresif, dan bikin pendengar merasa seperti diajak ngobrol seru.",
+                learningTitle: "Belajar lewat Diskusi & Ngobrol",
+                learningDesc: "Kamu paling cepat paham saat belajar bareng teman, berdiskusi, atau mencoba menjelaskan ulang materi yang baru kamu dengar ke orang lain.",
+                keep: ["Keberanianmu membangun suasana akrab dan bikin penonton nyaman.", "Kemampuanmu memilih cerita yang seru dan mudah dipahami."],
+                improve: ["Latih manajemen waktu agar saat asyik bercerita tidak keasyikan sampai melebihi durasi.", "Sesekali siapkan data pendukung agar argumenmu makin kuat."]
+            },
+            "H": {
+                name: "Headman (Pimpin)",
+                color: "bg-blue-600",
+                textColor: "text-blue-700",
+                bgLight: "bg-blue-50",
+                speakingTitle: "The Confident Leader (Pembicara Tegas & Meyakinkan)",
+                speakingDesc: "Suara dan sikapmu punya wibawa yang bikin orang lain memperhatikan. Kamu jago memandu diskusi, mengajak audiens bertindak, dan meyakinkan banyak orang.",
+                learningTitle: "Belajar lewat Praktik Memimpin & Tantangan",
+                learningDesc: "Kamu cepat menyerap ilmu kalau diberi peran aktif, seperti menjadi moderator, ketua kelompok, atau ikut simulasi debat.",
+                keep: ["Kepercayaan dirimu saat mengambil keputusan dan berbicara tegas di depan umum.", "Kemampuanmu mengarahkan tim supaya kompak saat presentasi."],
+                improve: ["Latih intonasi yang lebih santai dan beri ruang bagi audiens untuk berpendapat.", "Asah empati supaya pesan tegasmu tetap terasa ramah di telinga teman."]
+            },
+            "S": {
+                name: "Servicing (Layani)",
+                color: "bg-purple-600",
+                textColor: "text-purple-700",
+                bgLight: "bg-purple-50",
+                speakingTitle: "The Warm Supporter (Pembicara Empatik)",
+                speakingDesc: "Kamu adalah tipe pembicara yang tulus dan menenangkan. Meski mungkin lebih suka membantu di balik layar, saat kamu tampil, penonton merasa sangat diperhatikan.",
+                learningTitle: "Belajar di Lingkungan Suportif & Praktis",
+                learningDesc: "Kamu nyaman belajar di kelompok kecil yang suasananya akrab dan tidak saling menghakimi, serta senang belajar dengan langsung membantu orang lain.",
+                keep: ["Kepekaanmu terhadap perasaan orang lain—ini bakat besar untuk memahami audiens!", "Sikap kooperatifmu yang membuat tim presentasi selalu merasa aman."],
+                improve: ["Latih volume suara dan postur tubuh tegak supaya pesan baikmu terdengar lebih percaya diri.", "Biasakan tampil pelan-pelan di kelompok kecil dulu sebelum ke panggung besar."]
+            },
+            "Gi": {
+                name: "Generating Idea (Cipta)",
+                color: "bg-pink-600",
+                textColor: "text-pink-700",
+                bgLight: "bg-pink-50",
+                speakingTitle: "The Creative Visionary (Pembicara Kreatif & Inspiratif)",
+                speakingDesc: "Gaya bicaramu penuh imajinasi, visual, dan ide segar! Kamu jago bikin judul yang menarik, slide yang keren, dan cara penyampaian yang nggak pernah membosankan.",
+                learningTitle: "Belajar lewat Visual & Eksplorasi Ide",
+                learningDesc: "Kamu paling gampang ingat kalau memakai mind-map, warna-warni, gambar, atau membuat proyek kreatif dari materi pelajaran.",
+                keep: ["Kreativitasmu yang selalu punya sudut pandang unik.", "Kemampuanmu merangkai alur cerita dan visual slide yang memukau."],
+                improve: ["Latih fokus pada satu pesan utama agar penonton tidak bingung karena terlalu banyak ide.", "Buat checklist waktu latihan supaya tidak hanya asyik mendesain slide."]
+            },
+            "T": {
+                name: "Thinking (Hitung & Logika)",
+                color: "bg-emerald-600",
+                textColor: "text-emerald-700",
+                bgLight: "bg-emerald-50",
+                speakingTitle: "The Logical Presenter (Pembicara Tajam & Berbasis Data)",
+                speakingDesc: "Saat kamu bicara, semuanya terasa masuk akal! Kamu unggul dalam menjelaskan hal yang terukur, runut, dan didukung fakta yang jelas.",
+                learningTitle: "Belajar secara Terstruktur & Logis",
+                learningDesc: "Kamu suka belajar dari poin-poin sebab-akibat, grafik, tabel, dan penjelasan yang jelas langkah demi langkah.",
+                keep: ["Ketajaman berpikirmu yang membuat audiens percaya dengan datamu.", "Kemampuanmu menjaga alur bicara tetap fokus dan nggak bertele-tele."],
+                improve: ["Tambahkan sentuhan cerita atau contoh sehari-hari supaya presentasimu terasa lebih hidup.", "Latih ekspresi wajah dan bahasa tubuh agar tidak terlihat kaku."]
+            },
+            "R": {
+                name: "Reasoning (Selidiki)",
+                color: "bg-amber-500",
+                textColor: "text-amber-700",
+                bgLight: "bg-amber-50",
+                speakingTitle: "The Smart Explorer (Pembicara Berwawasan Luas)",
+                speakingDesc: "Kamu selalu punya fakta menarik untuk dibagikan! Persiapan risetmu yang mendalam membuatmu siap menjawab pertanyaan-pertanyaan sulit dari audiens.",
+                learningTitle: "Belajar lewat Riset & Rasa Ingin Tahu",
+                learningDesc: "Kamu paling semangat belajar saat dibiarkan mencari tahu sendiri dari buku, video edukasi, atau eksperimen kecil.",
+                keep: ["Kebiasaanmu menyiapkan materi secara mendalam sebelum tampil.", "Kemampuanmu menemukan celah atau fakta penting yang sering terlewat orang lain."],
+                improve: ["Sederhanakan penjelasanmu agar teman yang belum tahu topiknya tetap mudah paham.", "Latih meringkas poin penting supaya presentasi tidak kepanjangan."]
+            },
+            "E": {
+                name: "Elementary (Tata)",
+                color: "bg-orange-500",
+                textColor: "text-orange-700",
+                bgLight: "bg-orange-50",
+                speakingTitle: "The Structured Speaker (Pembicara Rapi & Sistematis)",
+                speakingDesc: "Kamu paling tenang dan bersinar kalau punya catatan atau naskah yang tertata rapi. Penjelasanmu gampang diikuti dari awal sampai akhir.",
+                learningTitle: "Belajar lewat Catatan Rapi & Membaca/Menulis",
+                learningDesc: "Kamu cepat paham saat merangkum materi dengan tulisan tangan yang rapi, membuat daftar poin, atau menghafal dengan jadwal rutin.",
+                keep: ["Kerapianmu dalam menyusun kerangka materi dan jadwal latihan.", "Keahlianmu menerjemahkan istilah rumit jadi bahasa yang gampang dicerna."],
+                improve: ["Latih kontak mata ke penonton supaya kamu tidak terlalu sering menunduk membaca catatan.", "Coba improvisasi sedikit dengan kata-katamu sendiri saat latihan."]
+            },
+            "Te": {
+                name: "Technical (Wujudkan)",
+                color: "bg-red-600",
+                textColor: "text-red-700",
+                bgLight: "bg-red-50",
+                speakingTitle: "The Practical Doer (Pembicara Praktis & Siap Tempur)",
+                speakingDesc: "Kamu jago mengubah teori jadi aksi nyata! Kamu memastikan semua alat teknis (mic, slide, video) aman dan tampil dengan standar kualitas tinggi.",
+                learningTitle: "Belajar lewat Praktik Langsung (Hands-On)",
+                learningDesc: "Kamu paling cepat menguasai sesuatu dengan langsung mencobanya—misalnya merekam video latihan sendiri dan mengevaluasinya.",
+                keep: ["Ketelitianmu mengecek persiapan teknis dan kualitas materi.", "Semangatmu untuk langsung menghasilkan karya nyata dari apa yang kamu pelajari."],
+                improve: ["Jangan terlalu perfeksionis saat latihan agar kamu tetap menikmati proses tampil.", "Tambahkan kalimat pembuka yang hangat sebelum masuk ke bagian inti/demonstrasi."]
+            }
+        };
+
+        // Tips menyiasati berdasarkan klaster terendah
+        const manageTips = {
+            "N": "Kalau bicara spontan di keramaian terasa melelahkan, siapkan 3 kalimat pembuka andalan di kartu kecil dan ajak teman yang ramah untuk jadi partner MC/presentasi.",
+            "H": "Kalau kurang nyaman memimpin diskusi yang ramai, fokuslah jadi penyampai materi atau penutup yang tenang; serahkan peran pengatur diskusi ke temanmu.",
+            "S": "Kalau cepat capek mengurus detail perasaan tiap orang, atur batas waktu persiapan dan fokuslah pada pesan utama yang ingin kamu bagikan.",
+            "Gi": "Kalau bingung mencari ide visual/slide yang keren, gunakan template gratis yang simpel (seperti Canva) atau kerja sama dengan teman yang jago desain.",
+            "T": "Kalau angka dan data terasa membingungkan, ubah data menjadi satu perbandingan sederhana yang mudah dibayangkan, lalu minta teman mengecek kebenarannya.",
+            "R": "Kalau kurang suka riset panjang, fokuslah pada topik yang memang sudah kamu kuasai dan sukai, atau kumpulkan bahan dari 1–2 sumber terpercaya saja.",
+            "E": "Kalau gampang bosan merapikan catatan, gunakan aplikasi catatan singkat atau rekam suaramu di HP sebagai pengganti menulis naskah panjang.",
+            "Te": "Kalau urusan teknis (mic, proyektor, kabel) bikin panik, datanglah lebih awal untuk latihan bareng atau minta bantuan teman teknis sebelum tampil."
+        };
+
+        // Skala Pilihan Jawaban (1 - 5)
+        const scaleOptions = [
+            { val: 1, label: "Nggak aku banget", emoji: "😅" },
+            { val: 2, label: "Kurang cocok", emoji: "🤔" },
+            { val: 3, label: "Biasa saja", emoji: "😐" },
+            { val: 4, label: "Cocok nih", emoji: "😊" },
+            { val: 5, label: "Aku banget!", emoji: "🤩" }
+        ];
+
+        // State Aplikasi
+        let currentIndex = 0;
+        let answers = new Array(st30Items.length).fill(null);
+
+        // DOM Elements
+        const viewWelcome = document.getElementById('view-welcome');
+        const viewQuiz = document.getElementById('view-quiz');
+        const viewResult = document.getElementById('view-result');
+        const headerBadge = document.getElementById('header-progress-badge');
+
+        function startQuiz() {
+            viewWelcome.classList.add('hidden');
+            viewQuiz.classList.remove('hidden');
+            headerBadge.classList.remove('hidden');
+            currentIndex = 0;
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderQuestion() {
+            const item = st30Items[currentIndex];
+            const total = st30Items.length;
+            const pct = Math.round(((currentIndex + 1) / total) * 100);
+
+            // Update Progress
+            document.getElementById('cluster-badge').textContent = `Klaster ${clusters[item.cluster].name}`;
+            document.getElementById('question-counter').textContent = `Pertanyaan ${currentIndex + 1} dari ${total}`;
+            document.getElementById('progress-percent').textContent = `${pct}%`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            headerBadge.textContent = `${currentIndex + 1} / ${total}`;
+
+            // Update Content
+            document.getElementById('role-code').textContent = item.code;
+            document.getElementById('role-name-hint').textContent = item.name;
+            document.getElementById('question-text').textContent = `"${item.text}"`;
+
+            // Render Scale Options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            scaleOptions.forEach(opt => {
+                const isSelected = answers[currentIndex] === opt.val;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectAnswer(opt.val);
+                btn.className = `p-3.5 sm:p-4 rounded-2xl border-2 text-left sm:text-center flex sm:flex-col items-center justify-between sm:justify-center gap-2 transition transform active:scale-95 ${
+                    isSelected
+                        ? 'border-indigo-600 bg-indigo-50 text-indigo-900 shadow-md shadow-indigo-100'
+                        : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50 text-slate-700'
+                }`;
+                btn.innerHTML = `
+                    <div class="flex sm:flex-col items-center gap-2.5 sm:gap-1">
+                        <span class="text-2xl">${opt.emoji}</span>
+                        <span class="font-heading font-bold text-sm sm:text-base">${opt.val}</span>
+                    </div>
+                    <span class="text-xs font-medium leading-tight">${opt.label}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Nav Buttons State
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            const btnNext = document.getElementById('btn-next');
+            btnNext.disabled = answers[currentIndex] === null;
+            if (currentIndex === total - 1) {
+                btnNext.innerHTML = `Lihat Hasil Analisis ✨`;
+            } else {
+                btnNext.innerHTML = `Selanjutnya <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>`;
+            }
+        }
+
+        function selectAnswer(value) {
+            answers[currentIndex] = value;
+            renderQuestion();
+
+            // Auto-advance slightly after selecting (if not last question)
+            if (currentIndex < st30Items.length - 1) {
+                setTimeout(() => {
+                    if (answers[currentIndex] !== null) {
+                        nextQuestion();
+                    }
+                }, 260);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (answers[currentIndex] === null) return;
+            if (currentIndex < st30Items.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                calculateAndShowResult();
+            }
+        }
+
+        function calculateAndShowResult() {
+            viewQuiz.classList.add('hidden');
+            viewResult.classList.remove('hidden');
+            headerBadge.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const userName = document.getElementById('user-name').value.trim();
+            const userAge = document.getElementById('user-age').value;
+            document.getElementById('result-greeting').textContent = userName
+                ? `Halo ${userName} (${userAge} thn)! Ini Gaya Terbaikmu`
+                : `Halo! Ini Gaya Terbaikmu`;
+
+            // Map items with scores
+            const scoredItems = st30Items.map((item, idx) => ({
+                ...item,
+                score: answers[idx] || 0
+            }));
+
+            // Hitung rata-rata skor tiap klaster
+            const clusterStats = {};
+            Object.keys(clusters).forEach(key => {
+                clusterStats[key] = { sum: 0, count: 0, avg: 0 };
+            });
+
+            scoredItems.forEach(item => {
+                clusterStats[item.cluster].sum += item.score;
+                clusterStats[item.cluster].count += 1;
+            });
+
+            Object.keys(clusterStats).forEach(key => {
+                clusterStats[key].avg = clusterStats[key].sum / clusterStats[key].count;
+            });
+
+            // Urutkan klaster dari tertinggi ke terendah
+            const sortedClusters = Object.keys(clusterStats).sort(
+                (a, b) => clusterStats[b].avg - clusterStats[a].avg
+            );
+
+            const topClusterKey = sortedClusters[0];
+            const bottomClusterKey = sortedClusters[sortedClusters.length - 1];
+            const topCluster = clusters[topClusterKey];
+
+            // Isi Highlight
+            document.getElementById('top-cluster-name').textContent = topCluster.name;
+            document.getElementById('speaking-style-title').textContent = topCluster.speakingTitle;
+            document.getElementById('speaking-style-desc').textContent = topCluster.speakingDesc;
+            document.getElementById('learning-style-title').textContent = topCluster.learningTitle;
+            document.getElementById('learning-style-desc').textContent = topCluster.learningDesc;
+
+            // Urutkan 5 peran teratas
+            const top5 = [...scoredItems].sort((a, b) => b.score - a.score).slice(0, 5);
+            const top5Container = document.getElementById('top-5-container');
+            top5Container.innerHTML = '';
+
+            top5.forEach((role, idx) => {
+                const cInfo = clusters[role.cluster];
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border border-slate-200 ${cInfo.bgLight} flex flex-col justify-between`;
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white ${cInfo.textColor} shadow-sm">#${idx + 1} ${role.code}</span>
+                            <span class="text-xs font-bold text-slate-600">Skor: ${role.score}/5</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-slate-900 text-base">${role.name}</h3>
+                    </div>
+                    <p class="text-[11px] font-medium text-slate-600 mt-1.5">Klaster: ${cInfo.name}</p>
+                `;
+                top5Container.appendChild(card);
+            });
+
+            // Isi List Dipertahankan, Ditingkatkan, Disiasati
+            const listKeep = document.getElementById('list-keep');
+            listKeep.innerHTML = topCluster.keep.map(t => `<li class="flex items-start gap-2"><span class="text-emerald-500 mt-0.5">✔</span><span>${t}</span></li>`).join('');
+
+            const listImprove = document.getElementById('list-improve');
+            listImprove.innerHTML = topCluster.improve.map(t => `<li class="flex items-start gap-2"><span class="text-amber-500 mt-0.5">▲</span><span>${t}</span></li>`).join('');
+
+            const listManage = document.getElementById('list-manage');
+            const secondBottomKey = sortedClusters[sortedClusters.length - 2];
+            listManage.innerHTML = `
+                <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">●</span><span><strong>${clusters[bottomClusterKey].name}:</strong> ${manageTips[bottomClusterKey]}</span></li>
+                <li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">●</span><span><strong>${clusters[secondBottomKey].name}:</strong> ${manageTips[secondBottomKey]}</span></li>
+            `;
+
+            // Render Bar Chart 8 Klaster
+            const chartContainer = document.getElementById('cluster-chart-container');
+            chartContainer.innerHTML = '';
+
+            sortedClusters.forEach(key => {
+                const cInfo = clusters[key];
+                const avg = clusterStats[key].avg;
+                const widthPct = Math.round((avg / 5) * 100);
+
+                const row = document.createElement('div');
+                row.innerHTML = `
+                    <div class="flex justify-between items-center text-xs sm:text-sm mb-1">
+                        <span class="font-semibold text-slate-800">${cInfo.name}</span>
+                        <span class="font-bold text-slate-600">${avg.toFixed(1)} / 5.0</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                        <div class="${cInfo.color} h-3 rounded-full transition-all duration-700" style="width: ${widthPct}%"></div>
+                    </div>
+                `;
+                chartContainer.appendChild(row);
+            });
+        }
+
+        function restartQuiz() {
+            answers = new Array(st30Items.length).fill(null);
+            currentIndex = 0;
+            viewResult.classList.add('hidden');
+            viewWelcome.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
